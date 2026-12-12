@@ -1,0 +1,7 @@
+{
+  "deviceId": "demo-lis-1",
+  "stepId": "study-reply",
+  "replyText": "我方 LIS 网关在 192.168.10.21:57000 接收 MLLP 帧（VT/FS/CR 包裹），ACK 模板见 MSH + MSA(AA/AE/AR)；超时按 5s 一档。",
+  "submittedAt": "2026-10-18T10:15:00+08:00",
+  "submittedBy": "vendor-engineer-A"
+}

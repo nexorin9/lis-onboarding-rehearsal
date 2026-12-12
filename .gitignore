@@ -1,0 +1,43 @@
+# Runtime artifacts
+data/
+reports/
+.vite/
+*.tsbuildinfo
+.cache/
+logs/
+coverage/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Build & test caches
+.eslintcache
+.parcel-cache/
+.turbo/
+.jest/
+.vitest/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Round metadata
+score.json
+discoveries.md
+
+# Keep these public
+!qrcode.jpg
+!LICENSE
+!.gitignore
+!README.md

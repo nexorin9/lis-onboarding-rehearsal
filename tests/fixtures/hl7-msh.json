@@ -1,0 +1,70 @@
+{
+  "msh": {
+    "encodingChars": "^~\\&",
+    "sendingApplication": "LIS_SIM",
+    "sendingFacility": "HOSPITAL",
+    "receivingApplication": "ANALYZER",
+    "receivingFacility": "ANALYZER_FAC",
+    "messageDatetime": "20261018101500",
+    "messageType": "ORU^R01",
+    "messageControlId": "MSG00001",
+    "processingId": "P",
+    "versionId": "2.5.1",
+    "raw": "MSH|^~\\&|LIS_SIM|HOSPITAL|ANALYZER|ANALYZER_FAC|20261018101500||ORU^R01|MSG00001|P|2.5.1"
+  },
+  "pid": {
+    "patientId": "202500****P",
+    "patientName": "张**",
+    "raw": "PID|1||202500****P^^^HOSP^MR||张**||19800101|M"
+  },
+  "obr": [
+    {
+      "setId": "1",
+      "orderNumber": "ORD-001",
+      "fillerNumber": "FILL-001",
+      "testCode": "CBC",
+      "testName": "全血细胞计数",
+      "testCategory": "L",
+      "observationDateTime": "20261018100000",
+      "raw": "OBR|1|ORD-001|FILL-001|CBC^全血细胞计数^L|||20261018100000"
+    }
+  ],
+  "obx": [
+    {
+      "setId": "1",
+      "valueType": "NM",
+      "testCode": "WBC",
+      "testName": "白细胞",
+      "value": "6.5",
+      "unit": "10^9/L",
+      "referenceRange": "4.0-10.0",
+      "abnormalFlag": "N",
+      "resultStatus": "F",
+      "raw": "OBX|1|NM|WBC^白细胞^L||6.5|10^9/L|4.0-10.0|N|F"
+    },
+    {
+      "setId": "2",
+      "valueType": "NM",
+      "testCode": "RBC",
+      "testName": "红细胞",
+      "value": "4.7",
+      "unit": "10^12/L",
+      "referenceRange": "4.0-5.5",
+      "abnormalFlag": "N",
+      "resultStatus": "F",
+      "raw": "OBX|2|NM|RBC^红细胞^L||4.7|10^12/L|4.0-5.5|N|F"
+    },
+    {
+      "setId": "3",
+      "valueType": "NM",
+      "testCode": "HGB",
+      "testName": "血红蛋白",
+      "value": "135",
+      "unit": "g/L",
+      "referenceRange": "120-160",
+      "abnormalFlag": "N",
+      "resultStatus": "F",
+      "raw": "OBX|3|NM|HGB^血红蛋白^L||135|g/L|120-160|N|F"
+    }
+  ]
+}

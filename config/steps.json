@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "order": [
+    "register",
+    "study-reply",
+    "capture",
+    "spec-delta",
+    "trial-run",
+    "weekly-report"
+  ],
+  "steps": [
+    {
+      "id": "register",
+      "title": "登记",
+      "toolbarButtons": [
+        {
+          "id": "new-device",
+          "intent": "open-registration",
+          "title": "新登记",
+          "variant": "primary"
+        }
+      ],
+      "layout": {
+        "panels": [
+          {
+            "id": "device-list",
+            "region": "main",
+            "defaultOpen": true
+          },
+          {
+            "id": "registration-modal",
+            "region": "main",
+            "defaultOpen": true
+          }
+        ]
+      },
+      "onEnterCommand": "load_device_list",
+      "advanceRule": "device_registered",
+      "ownerRole": "engineer"
+    },
+    {
+      "id": "study-reply",
+      "title": "应答学习",
+      "toolbarButtons": [
+        {
+          "id": "summarize-reply",
+          "intent": "model.summarize_reply",
+          "title": "归纳历史应答",
+          "variant": "primary"
+        },
+        {
+          "id": "upload-reply",
+          "intent": "upload.vendor_reply",
+          "title": "上传厂商回复",
+          "variant": "secondary"
+        }
+      ],
+      "layout": {
+        "panels": [
+          {
+            "id": "reply-summary",
+            "region": "main",
+            "defaultOpen": true
+          },
+          {
+            "id": "reply-original",
+            "region": "main",
+            "defaultOpen": true
+          }
+        ]
+      },
+      "onEnterCommand": "fetch_vendor_replies",
+      "advanceRule": "reply_summary_confirmed",
+      "ownerRole": "engineer"
+    },
+    {
+      "id": "capture",
+      "title": "抓包",
+      "toolbarButtons": [
+        {
+          "id": "upload-pcap",
+          "intent": "upload.pcap",
+          "title": "上传 pcap",
+          "variant": "primary"
+        },
+        {
+          "id": "show-tcpdump",
+          "intent": "show_tcpdump_hint",
+          "title": "查看抓包命令",
+          "variant": "secondary"
+        }
+      ],
+      "layout": {
+        "panels": [
+          {
+            "id": "pcap-viewer",
+            "region": "main",
+            "defaultOpen": true
+          },
+          {
+            "id": "obx-field-stream",
+            "region": "main",
+            "defaultOpen": true
+          }
+        ]
+      },
+      "onEnterCommand": "load_pcap_hints",
+      "advanceRule": "pcap_parsed_with_obx",
+      "ownerRole": "engineer"
+    },
+    {
+      "id": "spec-delta",
+      "title": "协议规范",
+      "toolbarButtons": [
+        {
+          "id": "run-delta",
+          "intent": "model.diff_spec",
+          "title": "跑字段差异",
+          "variant": "primary"
+        },
+        {
+          "id": "export-delta",
+          "intent": "export.spec_delta",
+          "title": "导出差异草稿",
+          "variant": "secondary"
+        }
+      ],
+      "layout": {
+        "panels": [
+          {
+            "id": "spec-delta-table",
+            "region": "main",
+            "defaultOpen": true
+          },
+          {
+            "id": "segment-dictionary",
+            "region": "main",
+            "defaultOpen": true
+          }
+        ]
+      },
+      "onEnterCommand": "compute_spec_delta",
+      "advanceRule": "spec_delta_reviewed",
+      "ownerRole": "engineer"
+    },
+    {
+      "id": "trial-run",
+      "title": "试运行",
+      "toolbarButtons": [
+        {
+          "id": "start-sim",
+          "intent": "simulator.start",
+          "envGate": "LIS_SIMULATOR_ENABLED",
+          "title": "启协议模拟器",
+          "variant": "primary"
+        },
+        {
+          "id": "stop-sim",
+          "intent": "simulator.stop",
+          "title": "停协议模拟器",
+          "variant": "secondary"
+        },
+        {
+          "id": "send-ack-test",
+          "intent": "simulator.send_ack_test",
+          "title": "发 ACK 测试",
+          "variant": "secondary"
+        }
+      ],
+      "layout": {
+        "panels": [
+          {
+            "id": "mllp-frame-stream",
+            "region": "main",
+            "defaultOpen": true
+          },
+          {
+            "id": "ack-nak-stat",
+            "region": "main",
+            "defaultOpen": true
+          },
+          {
+            "id": "latency-gauge",
+            "region": "main",
+            "defaultOpen": true
+          }
+        ]
+      },
+      "onEnterCommand": "open_mllp_connection",
+      "advanceRule": "ack_ratio_above_threshold",
+      "ownerRole": "engineer"
+    },
+    {
+      "id": "weekly-report",
+      "title": "周报闭环",
+      "toolbarButtons": [
+        {
+          "id": "generate-report",
+          "intent": "reports.generate",
+          "title": "导出周报",
+          "variant": "primary"
+        },
+        {
+          "id": "copy-markdown",
+          "intent": "reports.copy_markdown",
+          "title": "复制 Markdown",
+          "variant": "secondary"
+        }
+      ],
+      "layout": {
+        "panels": [
+          {
+            "id": "weekly-report-preview",
+            "region": "main",
+            "defaultOpen": true
+          },
+          {
+            "id": "ack-nak-summary",
+            "region": "main",
+            "defaultOpen": true
+          }
+        ]
+      },
+      "onEnterCommand": "compute_iso_week",
+      "advanceRule": "report_generated_and_copied",
+      "ownerRole": "engineer"
+    }
+  ]
+}
